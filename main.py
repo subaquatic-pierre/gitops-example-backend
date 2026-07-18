@@ -42,7 +42,11 @@ def get_item(item_id: int, db: Session = Depends(get_db)):
     return item
 
 
-@app.post("/items", response_model=ItemResponse, status_code=status.HTTP_201_CREATED)
+@app.post(
+    "/items",
+    response_model=ItemResponse,
+    status_code=status.HTTP_201_CREATED,
+)
 def create_item(payload: ItemCreate, db: Session = Depends(get_db)):
     item = Item(**payload.model_dump())
     db.add(item)
